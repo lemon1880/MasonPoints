@@ -1,0 +1,9 @@
+# Netlify 部署：只发布前端静态资源（client/dist）
+# 后端 API 需单独部署（Railway / Render / VPS 等），并在 Netlify 控制台配置环境变量 VITE_API_BASE
+
+[build]
+  command = "npm ci --prefix client && npm run build --prefix client"
+  publish = "client/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
